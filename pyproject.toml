@@ -1,15 +1,15 @@
 [project]
 name = "libresvip-tauri"
-version = "2.9.2"
+version = "2.9.3"
 description = ""
 readme = "README.md"
-requires-python = ">=3.11"
+requires-python = ">=3.11.5"
 dependencies = [
-    "connectrpc>=0.12.1",
+    "connectrpc>=0.13.0",
     "hypercorn>=0.18.0",
-    "libresvip[crypto,lxml,ujson,yaml12]>=2.9.2",
+    "libresvip[crypto,lxml,ujson,yaml12]>=2.9.3",
     "psutil>=7.2.2",
-    "starlette>=1.7.0",
+    "starlette>=1.10.0",
 ]
 
 [dependency-groups]
@@ -18,15 +18,15 @@ nodejs = [
     "pydantic-to-typescript>=2.0.0",
 ]
 packaging = [
-    "pillow>=12.3.0",
+    "pillow>=13.0.0",
     "pyinstaller>=6.22.3",
     "shellingham<2.0.0,>=1.5.4",
-    "uv>=0.13.0",
+    "uv>=0.13.10",
 ]
 protobuf = [
-    "buf-bin>=1.73.0",
-    "protoc-gen-connectrpc>=0.12.1",
-    "protoc-gen-py>=0.6.0",
+    "buf-bin>=1.75.0",
+    "protoc-gen-connectrpc>=0.13.0",
+    "protoc-gen-py>=0.7.0",
 ]
 
 [tool.uv.build-backend]

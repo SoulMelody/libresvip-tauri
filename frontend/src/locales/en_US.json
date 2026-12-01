@@ -310,6 +310,12 @@
       "file_format": "New Vocaloid Project file",
       "description": "Conversion plugin for New Vocaloid project file"
     },
+    "vprx": {
+      "name": "Vprx",
+      "author": "SoulMelody",
+      "file_format": "VOCALOID7 project file",
+      "description": "Conversion plugin for VOCALOID7 project file"
+    },
     "vshp": {
       "name": "VocalShifter",
       "author": "SoulMelody",
