@@ -15,9 +15,6 @@ on:
       windows-x64:
         type: boolean
         default: false
-      windows-x86:
-        type: boolean
-        default: false
       macos-arm64:
         type: boolean
         default: false
@@ -39,7 +36,6 @@ jobs:
             {"selection":"linux-x64","platform":"ubuntu-24.04","args":"-b appimage","target":"x86_64-unknown-linux-gnu","python_version":"","rust_log":"","verbose":""},
             {"selection":"windows-arm64","platform":"windows-11-arm","args":"-b nsis","target":"aarch64-pc-windows-msvc","python_version":"","rust_log":"","verbose":"","openssl_artifact":"openssl-arm64","openssl_dir":"C:/openssl-arm64"},
             {"selection":"windows-x64","platform":"windows-latest","args":"-b nsis","target":"x86_64-pc-windows-msvc","python_version":"","rust_log":"","verbose":""},
-            {"selection":"windows-x86","platform":"windows-latest","args":"-b nsis --target=i686-pc-windows-msvc","target":"i686-pc-windows-msvc","python_version":"cpython-3.15.2-windows-x86-none","rust_log":"","verbose":"","openssl_artifact":"openssl-win32","openssl_dir":"C:/openssl-win32"},
             {"selection":"macos-arm64","platform":"macos-latest","args":"-b dmg --target aarch64-apple-darwin","target":"aarch64-apple-darwin","python_version":"cpython-3.15.2-macos-aarch64-none","rust_log":"","verbose":""},
             {"selection":"macos-x64","platform":"macos-latest","args":"-b dmg --target x86_64-apple-darwin","target":"x86_64-apple-darwin","python_version":"cpython-3.15.2-macos-x86_64-none","rust_log":"","verbose":"","openssl_artifact":"openssl-macos-x86-64","openssl_dir":"openssl-macos-x86-64"}
           ]}'
@@ -114,10 +110,8 @@ jobs:
           version: "latest"
           python-version: ${{ matrix.python_version }}
 
-      # cryptography 50.x has no prebuilt wheels for win32 / win_arm64 / macOS x86_64,
-      # so OpenSSL must be available when building it from source.
       - name: Download OpenSSL (Windows)
-        if: matrix.selection == 'windows-x86' || matrix.selection == 'windows-arm64'
+        if: matrix.selection == 'windows-arm64'
         uses: dawidd6/action-download-artifact@v28
         with:
           repo: pyca/infra
@@ -143,7 +137,7 @@ jobs:
       - name: Install Python dependencies
         env:
           OPENSSL_DIR: ${{ matrix.selection == 'macos-x64' && format('{0}/openssl-macos-x86-64', github.workspace) || matrix.openssl_dir }}
-          OPENSSL_STATIC: ${{ (matrix.selection == 'windows-x86' || matrix.selection == 'windows-arm64' || matrix.selection == 'macos-x64') && '1' || '' }}
+          OPENSSL_STATIC: ${{ (matrix.selection == 'windows-arm64' || matrix.selection == 'macos-x64') && '1' || '' }}
           ARCHFLAGS: ${{ matrix.selection == 'macos-x64' && '-arch x86_64' || '' }}
           MACOSX_DEPLOYMENT_TARGET: ${{ matrix.selection == 'macos-x64' && '11.0' || '' }}
         run: uv sync --group packaging
