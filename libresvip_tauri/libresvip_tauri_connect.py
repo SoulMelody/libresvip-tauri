@@ -11,7 +11,7 @@ from typing import Protocol, TYPE_CHECKING
 from connectrpc.client import ConnectClient
 from connectrpc.code import Code
 from connectrpc.errors import ConnectError
-from connectrpc.method import IdempotencyLevel, MethodInfo
+from connectrpc.method import IdempotencyLevel, MethodInfo, StreamType
 from connectrpc.server import ConnectASGIApplication, Endpoint
 
 from .libresvip_tauri_pb import ConversionRequest, MoveFileRequest, MoveFileResponse, PluginInfosRequest, PluginInfosResponse, SingleConversionResult, VersionRequest, VersionResponse
@@ -59,6 +59,7 @@ class ConversionASGIApplication(ConnectASGIApplication[Conversion]):
                         input=PluginInfosRequest,
                         output=PluginInfosResponse,
                         idempotency_level=IdempotencyLevel.UNKNOWN,
+                        stream_type=StreamType.UNARY,
                     ),
                     function=svc.plugin_infos,
                 ),
@@ -69,6 +70,7 @@ class ConversionASGIApplication(ConnectASGIApplication[Conversion]):
                         input=ConversionRequest,
                         output=SingleConversionResult,
                         idempotency_level=IdempotencyLevel.UNKNOWN,
+                        stream_type=StreamType.SERVER_STREAM,
                     ),
                     function=svc.convert,
                 ),
@@ -79,6 +81,7 @@ class ConversionASGIApplication(ConnectASGIApplication[Conversion]):
                         input=VersionRequest,
                         output=VersionResponse,
                         idempotency_level=IdempotencyLevel.UNKNOWN,
+                        stream_type=StreamType.UNARY,
                     ),
                     function=svc.version,
                 ),
@@ -89,6 +92,7 @@ class ConversionASGIApplication(ConnectASGIApplication[Conversion]):
                         input=MoveFileRequest,
                         output=MoveFileResponse,
                         idempotency_level=IdempotencyLevel.UNKNOWN,
+                        stream_type=StreamType.SERVER_STREAM,
                     ),
                     function=svc.move_file,
                 ),
@@ -121,6 +125,7 @@ class ConversionClient(ConnectClient):
                 input=PluginInfosRequest,
                 output=PluginInfosResponse,
                 idempotency_level=IdempotencyLevel.UNKNOWN,
+                stream_type=StreamType.UNARY,
             ),
             headers=headers,
             timeout_ms=timeout_ms,
@@ -141,6 +146,7 @@ class ConversionClient(ConnectClient):
                 input=ConversionRequest,
                 output=SingleConversionResult,
                 idempotency_level=IdempotencyLevel.UNKNOWN,
+                stream_type=StreamType.SERVER_STREAM,
             ),
             headers=headers,
             timeout_ms=timeout_ms,
@@ -161,6 +167,7 @@ class ConversionClient(ConnectClient):
                 input=VersionRequest,
                 output=VersionResponse,
                 idempotency_level=IdempotencyLevel.UNKNOWN,
+                stream_type=StreamType.UNARY,
             ),
             headers=headers,
             timeout_ms=timeout_ms,
@@ -181,6 +188,7 @@ class ConversionClient(ConnectClient):
                 input=MoveFileRequest,
                 output=MoveFileResponse,
                 idempotency_level=IdempotencyLevel.UNKNOWN,
+                stream_type=StreamType.SERVER_STREAM,
             ),
             headers=headers,
             timeout_ms=timeout_ms,
