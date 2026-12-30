@@ -50,7 +50,7 @@
     "@types/bun": "^1.4.5",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
-    "json-schema-to-typescript": "^16.0.0",
+    "json-schema-to-typescript": "^18.0.0",
     "typescript": "^7.0.2"
   },
   "trustedDependencies": [
